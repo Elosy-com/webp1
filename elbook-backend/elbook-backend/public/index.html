@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELBOOK — Your Premium Online Bookstore</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════ -->
+<nav class="navbar">
+  <div class="container">
+    <a class="logo" onclick="showPage('home')">
+      <div class="logo-icon">📚</div>
+      EL<span>BOOK</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a onclick="showPage('home')" class="active" id="nav-home">Home</a></li>
+      <li><a onclick="showPage('catalogue')" id="nav-catalogue">Catalogue</a></li>
+      <li><a onclick="showPage('ordering')" id="nav-ordering">Order</a></li>
+      <li><a onclick="showPage('tracking')" id="nav-tracking">Track Order</a></li>
+      <li><a onclick="showPage('payments')" id="nav-payments">Payments</a></li>
+      <li><a onclick="showPage('reviews')" id="nav-reviews">Reviews</a></li>
+      <li><a onclick="showPage('contacts')" id="nav-contacts">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="cart-btn" onclick="showPage('ordering')">
+        🛒
+        <span class="cart-count">3</span>
+      </button>
+      <a class="btn btn-gold" onclick="showPage('login')" style="padding:10px 20px;font-size:0.85rem;">Sign In</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════
+     HOME PAGE
+══════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <div class="eyebrow-line"></div>
+          <span>Premium Online Bookstore</span>
+        </div>
+        <h1 class="hero-title">
+          Every Story<br>Deserves a<br><em>Great Reader</em>
+        </h1>
+        <p class="hero-sub">
+          Discover over 50,000 titles across every genre. From timeless classics to brand-new releases — delivered to your door or available as instant digital downloads.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" onclick="showPage('catalogue')">🔍 Browse Catalogue</a>
+          <a class="btn btn-outline" onclick="showPage('login')">Create Free Account</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-num">50K+</div>
+            <div class="stat-label">Books</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">120K</div>
+            <div class="stat-label">Happy Readers</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">4.9★</div>
+            <div class="stat-label">Avg Rating</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="book-stack">
+          <div class="book book-1">
+            <div class="book-spine"></div>
+            <div class="book-title-text">The Art of Reading</div>
+            <div class="book-deco"></div>
+          </div>
+          <div class="book book-2">
+            <div class="book-spine"></div>
+            <div class="book-title-text">Golden Pages</div>
+            <div class="book-deco"></div>
+          </div>
+          <div class="book book-3">
+            <div class="book-spine"></div>
+            <div class="book-title-text">New Horizons</div>
+            <div class="book-deco"></div>
+          </div>
+          <span class="float-tag tag-new">🆕 New Arrival</span>
+          <span class="float-tag tag-sale">🔥 30% Off</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Books -->
+  <section class="featured">
+    <div class="container">
+      <header>
+        <span class="section-label">Handpicked for You</span>
+        <h2 class="section-title">Bestselling Books This Week</h2>
+        <p class="section-sub">Curated picks loved by our community of readers worldwide.</p>
+      </header>
+      <div class="books-grid">
+        <div class="book-card">
+          <div class="book-cover" style="background:linear-gradient(135deg,#1a3a6b,#0f1f3d);">
+            📖
+            <span class="book-badge">Bestseller</span>
+          </div>
+          <div class="book-info">
+            <h3>Atomic Habits</h3>
+            <p class="book-author">James Clear</p>
+            <div class="book-stars">★★★★★ (4,821)</div>
+            <div class="book-price-row">
+              <div>
+                <span class="book-price">$14.99</span>
+                <span class="book-old-price">$22.00</span>
+              </div>
+              <button class="add-cart-btn" onclick="addToCart()">+ Cart</button>
+            </div>
+          </div>
+        </div>
+        <div class="book-card">
+          <div class="book-cover" style="background:linear-gradient(135deg,#c9943a,#7a5a1a);">
+            🔮
+            <span class="book-badge">New</span>
+          </div>
+          <div class="book-info">
+            <h3>The Midnight Library</h3>
+            <p class="book-author">Matt Haig</p>
+            <div class="book-stars">★★★★★ (3,207)</div>
+            <div class="book-price-row">
+              <div>
+                <span class="book-price">$12.99</span>
+                <span class="book-old-price">$18.00</span>
+              </div>
+              <button class="add-cart-btn" onclick="addToCart()">+ Cart</button>
+            </div>
+          </div>
+        </div>
+        <div class="book-card">
+          <div class="book-cover" style="background:linear-gradient(135deg,#2d5a8e,#1a3a6b);">
+            🧠
+          </div>
+          <div class="book-info">
+            <h3>Thinking, Fast and Slow</h3>
+            <p class="book-author">Daniel Kahneman</p>
+            <div class="book-stars">★★★★☆ (2,981)</div>
+            <div class="book-price-row">
+              <div>
+                <span class="book-price">$16.99</span>
+              </div>
+              <button class="add-cart-btn" onclick="addToCart()">+ Cart</button>
+            </div>
+          </div>
+        </div>
+        <div class="book-card">
+          <div class="book-cover" style="background:linear-gradient(135deg,#4a1942,#7b2d8b);">
+            🌌
+            <span class="book-badge">Sale</span>
+          </div>
+          <div class="book-info">
+            <h3>Dune</h3>
+            <p class="book-author">Frank Herbert</p>
+            <div class="book-stars">★★★★★ (5,430)</div>
+            <div class="book-price-row">
+              <div>
+                <span class="book-price">$10.99</span>
+                <span class="book-old-price">$19.99</span>
+              </div>
+              <button class="add-cart-btn" onclick="addToCart()">+ Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:40px;">
+        <a class="btn btn-navy" onclick="showPage('catalogue')">View Full Catalogue →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Us -->
+  <section class="why-us">
+    <div class="container">
+      <span class="section-label">Why ELBOOK</span>
+      <h2 class="section-title">Reading Made Effortless</h2>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-icon">🚀</div>
+          <h3>Fast Delivery</h3>
+          <p>Physical books delivered within 2–5 business days. Digital titles available instantly the moment you check out.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🔒</div>
+          <h3>Secure Payments</h3>
+          <p>All transactions are encrypted end-to-end. We support M-Pesa, credit cards, PayPal, and bank transfers.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🔄</div>
+          <h3>Easy Returns</h3>
+          <p>Not satisfied? Return any physical book within 30 days for a full refund, no questions asked.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">📦</div>
+          <h3>Order Tracking</h3>
+          <p>Real-time updates from our warehouse to your door. Track every step with your unique order ID.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page-home -->
+
+
+<!-- ══════════════════════════════════════
+     CATALOGUE PAGE
+══════════════════════════════════════ -->
+<div class="page" id="page-catalogue">
+  <div class="page-header">
+    <div class="container">
+      <span class="section-label">Our Collection</span>
+      <h1 class="section-title">Book Catalogue</h1>
+      <p class="section-sub">Explore 50,000+ titles across fiction, non-fiction, science, business, and more.</p>
+    </div>
+  </div>
+
+  <div class="catalogue-body">
+    <div class="container">
+      <div class="catalogue-top">
+        <div class="search-bar">
+          <input type="text" placeholder="Search by title, author or ISBN…" />
+          <button>🔍</button>
+        </div>
+        <select class="sort-select">
+          <option>Sort: Featured</option>
+          <option>Price: Low to High</option>
+          <option>Price: High to Low</option>
+          <option>Newest First</option>
+          <option>Highest Rated</option>
+        </select>
+      </div>
+
+      <div class="catalogue-layout">
+        <!-- Filters -->
+        <aside class="filter-panel">
+          <h3>Filters</h3>
+          <div class="filter-group">
+            <h3 style="font-size:0.85rem;color:#9e9e9e;text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px;">Genre</h3>
+            <label><input type="checkbox" checked /> Fiction</label>
+            <label><input type="checkbox" /> Non-Fiction</label>
+            <label><input type="checkbox" /> Science & Tech</label>
+            <label><input type="checkbox" /> Business</label>
+            <label><input type="checkbox" /> Self-Help</label>
+            <label><input type="checkbox" /> History</label>
+            <label><input type="checkbox" /> Children</label>
+          </div>
+          <div class="filter-group">
+            <h3 style="font-size:0.85rem;color:#9e9e9e;text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px;">Price Range</h3>
+            <div class="price-range">
+              <input type="range" min="0" max="100" value="50" />
+              <div class="price-labels"><span>$0</span><span>$100</span></div>
+            </div>
+          </div>
+          <div class="filter-group">
+            <h3 style="font-size:0.85rem;color:#9e9e9e;text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px;">Format</h3>
+            <label><input type="checkbox" checked /> Paperback</label>
+            <label><input type="checkbox" /> Hardcover</label>
+            <label><input type="checkbox" /> eBook (PDF)</label>
+            <label><input type="checkbox" /> Audiobook</label>
+          </div>
+          <div class="filter-group">
+            <h3 style="font-size:0.85rem;color:#9e9e9e;text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px;">Rating</h3>
+            <label><input type="checkbox" /> ★★★★★ Only</label>
+            <label><input type="checkbox" checked /> ★★★★☆ & up</label>
+            <label><input type="checkbox" /> ★★★☆☆ & up</label>
+          </div>
+          <button class="btn btn-gold" style="width:100%;justify-content:center;">Apply Filters</button>
+        </aside>
+
+        <!-- Books Grid -->
+        <div>
+          <div class="books-grid">
+            <div class="book-card"><div class="book-cover" style="background:linear-gradient(135deg,#1a3a6b,#0f1f3d);">📖<span class="book-badge">Bestseller</span></div><div class="book-info"><h3>Atomic Habits</h3><p class="book-author">James Clear</p><div class="book-stars">★★★★★</div><div class="book-price-row"><div><span class="book-price">$14.99</span></div><button class="add-cart-btn" onclick="addToCart()">+ Cart</button></div></div></div>
+            <div class="book-card"><div class="book-cover" style="background:linear-gradient(135deg,#c9943a,#7a5a1a);">🔮<span class="book-badge">New</span></div><div class="book-info"><h3>The Midnight Library</h3><p class="book-author">Matt Haig</p><div class="book-stars">★★★★★</div><div class="book-price-row"><div><span class="book-price">$12.99</span></div><button class="add-cart-btn" onclick="addToCart()">+ Cart</button></div></div></div>
+            <div class="book-card"><div class="book-cover" style="background:linear-gradient(135deg,#2d5a8e,#1a3a6b);">🧠</div><div class="book-info"><h3>Thinking Fast & Slow</h3><p class="book-author">Daniel Kahneman</p><div class="book-stars">★★★★☆</div><div class="book-price-row"><div><span class="book-price">$16.99</span></div><button class="add-cart-btn" onclick="addToCart()">+ Cart</button></div></div></div>
+            <div class="book-card"><div class="book-cover" style="background:linear-gradient(135deg,#4a1942,#7b2d8b);">🌌<span class="book-badge">Sale</span></div><div class="book-info"><h3>Dune</h3><p class="book-author">Frank Herbert</p><div class="book-stars">★★★★★</div><div class="book-price-row"><div><span class="book-price">$10.99</span></div><button class="add-cart-btn" onclick="addToCart()">+ Cart</button></div></div></div>
+            <div class="book-card"><div class="book-cover" style="background:linear-gradient(135deg,#1b5e20,#388e3c);">🌿</div><div class="book-info"><h3>Ikigai</h3><p class="book-author">Héctor García</p><div class="book-stars">★★★★★</div><div class="book-price-row"><div><span class="book-price">$11.99</span></div><button class="add-cart-btn" onclick="addToCart()">+ Cart</button></div></div></div>
+            <div class="book-card"><div class="book-cover" style="background:linear-gradient(135deg,#b71c1c,#d32f2f);">🔥<span class="book-badge">Hot</span></div><div class="book-info"><h3>The Alchemist</h3><p class="book-author">Paulo Coelho</p><div class="book-stars">★★★★★</div><div class="book-price-row"><div><span class="book-price">$9.99</span></div><button class="add-cart-btn" onclick="addToCart()">+ Cart</button></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-catalogue -->
+
+
+<!-- ══════════════════════════════════════
+     ORDERING PAGE
+══════════════════════════════════════ -->
+<div class="page" id="page-ordering">
+  <div class="page-header">
+    <div class="container">
+      <span class="section-label">Checkout</span>
+      <h1 class="section-title">Complete Your Order</h1>
+    </div>
+  </div>
+
+  <div class="order-body">
+    <div class="container">
+      <div class="order-steps">
+        <div class="order-step active">
+          <div class="step-num">1</div> Cart
+        </div>
+        <div class="order-step active">
+          <div class="step-num">2</div> Shipping
+        </div>
+        <div class="order-step">
+          <div class="step-num">3</div> Payment
+        </div>
+        <div class="order-step">
+          <div class="step-num">4</div> Confirm
+        </div>
+      </div>
+
+      <div class="order-grid">
+        <div>
+          <div class="order-form-section">
+            <h3>📍 Shipping Details</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label>First Name</label>
+                <input type="text" placeholder="John" />
+              </div>
+              <div class="form-group">
+                <label>Last Name</label>
+                <input type="text" placeholder="Doe" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" placeholder="john@example.com" />
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" placeholder="+254 700 000 000" />
+            </div>
+            <div class="form-group">
+              <label>Street Address</label>
+              <input type="text" placeholder="123 Main Street" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>City</label>
+                <input type="text" placeholder="Nairobi" />
+              </div>
+              <div class="form-group">
+                <label>Postal Code</label>
+                <input type="text" placeholder="00100" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Country</label>
+              <select>
+                <option>Kenya</option>
+                <option>Uganda</option>
+                <option>Tanzania</option>
+                <option>United States</option>
+                <option>United Kingdom</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Delivery Notes (Optional)</label>
+              <textarea placeholder="Any special instructions for delivery…"></textarea>
+            </div>
+            <button class="btn btn-gold" style="width:100%;justify-content:center;padding:14px;" onclick="showPage('payments')">Continue to Payment →</button>
+          </div>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="order-summary">
+          <h3>Order Summary</h3>
+          <div class="summary-item">
+            <div class="summary-item-img">📖</div>
+            <div class="summary-item-info">
+              <h4>Atomic Habits</h4>
+              <p>James Clear · Paperback</p>
+            </div>
+            <span class="summary-item-price">$14.99</span>
+          </div>
+          <div class="summary-item">
+            <div class="summary-item-img">🔮</div>
+            <div class="summary-item-info">
+              <h4>The Midnight Library</h4>
+              <p>Matt Haig · Paperback</p>
+            </div>
+            <span class="summary-item-price">$12.99</span>
+          </div>
+          <div class="summary-item">
+            <div class="summary-item-img">🌌</div>
+            <div class="summary-item-info">
+              <h4>Dune</h4>
+              <p>Frank Herbert · Hardcover</p>
+            </div>
+            <span class="summary-item-price">$10.99</span>
+          </div>
+          <div class="summary-divider"></div>
+          <div class="summary-row"><span>Subtotal</span><span>$38.97</span></div>
+          <div class="summary-row"><span>Shipping</span><span>$4.99</span></div>
+          <div class="summary-row"><span>Discount (10%)</span><span style="color:#2e7d32;">-$3.90</span></div>
+          <div class="summary-divider"></div>
+          <div class="summary-row total"><span>Total</span><span>$40.06</span></div>
+          <div style="margin-top:16px;">
+            <input type="text" placeholder="Promo code" style="width:100%;padding:10px 14px;border:1.5px solid #e0e0e0;border-radius:8px;font-family:inherit;margin-bottom:8px;outline:none;" />
+            <button class="btn btn-outline" style="width:100%;justify-content:center;">Apply Code</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-ordering -->
+
+
+<!-- ══════════════════════════════════════
+     TRACKING PAGE
+══════════════════════════════════════ -->
+<div class="page" id="page-tracking">
+  <div class="page-header">
+    <div class="container">
+      <span class="section-label">Order Tracking</span>
+      <h1 class="section-title">Where's My Order?</h1>
+      <p class="section-sub">Enter your order ID to see real-time delivery updates.</p>
+    </div>
+  </div>
+
+  <div class="tracking-body">
+    <div class="container">
+      <div class="track-search">
+        <p>Your order ID was sent to your email when you placed the order.</p>
+        <div class="track-input-row">
+          <input type="text" placeholder="e.g. ELB-2024-00847" value="ELB-2024-00847" />
+          <button onclick="showTrackResult()">Track</button>
+        </div>
+      </div>
+
+      <div class="track-result" id="track-result" style="display:none;">
+        <div class="track-card">
+          <div class="track-card-header">
+            <div class="track-order-id">Order #ELB-2024-00847</div>
+            <span class="track-status status-shipped">📦 Shipped</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:24px;padding:16px;background:#f5f5f5;border-radius:8px;">
+            <div><p style="font-size:0.75rem;color:#9e9e9e;text-transform:uppercase;">Placed</p><p style="font-weight:600;font-size:0.9rem;">Jan 12, 2024</p></div>
+            <div><p style="font-size:0.75rem;color:#9e9e9e;text-transform:uppercase;">Est. Delivery</p><p style="font-weight:600;font-size:0.9rem;">Jan 16, 2024</p></div>
+            <div><p style="font-size:0.75rem;color:#9e9e9e;text-transform:uppercase;">Carrier</p><p style="font-weight:600;font-size:0.9rem;">DHL Express</p></div>
+          </div>
+
+          <div class="track-timeline">
+            <div class="timeline-item">
+              <div class="timeline-dot done">✓</div>
+              <div class="timeline-info">
+                <h4>Order Confirmed</h4>
+                <p>Jan 12, 2024 · 10:34 AM — Payment received and order confirmed.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot done">✓</div>
+              <div class="timeline-info">
+                <h4>Processing</h4>
+                <p>Jan 12, 2024 · 2:15 PM — Books picked and packaged at our warehouse.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot done">✓</div>
+              <div class="timeline-info">
+                <h4>Shipped</h4>
+                <p>Jan 13, 2024 · 9:00 AM — Handed to DHL Express. Tracking: 1234567890.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot" style="border-color:#c9943a;color:#c9943a;">→</div>
+              <div class="timeline-info">
+                <h4>Out for Delivery</h4>
+                <p style="color:#c9943a;">Expected today between 2:00 PM – 6:00 PM</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot">📬</div>
+              <div class="timeline-info">
+                <h4>Delivered</h4>
+                <p>Pending — We'll notify you by email and SMS.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-tracking -->
+
+
+<!-- ══════════════════════════════════════
+     PAYMENTS PAGE
+══════════════════════════════════════ -->
+<div class="page" id="page-payments">
+  <div class="page-header">
+    <div class="container">
+      <span class="section-label">Secure Checkout</span>
+      <h1 class="section-title">Payment</h1>
+      <p class="section-sub">All transactions are protected with 256-bit SSL encryption.</p>
+    </div>
+  </div>
+
+  <div class="payments-body">
+    <div class="container">
+      <div class="payments-grid">
+        <div>
+          <div class="order-form-section">
+            <h3>💳 Choose Payment Method</h3>
+            <div class="payment-methods">
+              <div class="payment-method selected" onclick="selectPayment(this)">
+                <span class="pm-icon">💳</span>
+                <span class="pm-label">Credit / Debit Card</span>
+              </div>
+              <div class="payment-method" onclick="selectPayment(this)">
+                <span class="pm-icon">📱</span>
+                <span class="pm-label">M-Pesa</span>
+              </div>
+              <div class="payment-method" onclick="selectPayment(this)">
+                <span class="pm-icon">🅿️</span>
+                <span class="pm-label">PayPal</span>
+              </div>
+              <div class="payment-method" onclick="selectPayment(this)">
+                <span class="pm-icon">🏦</span>
+                <span class="pm-label">Bank Transfer</span>
+              </div>
+            </div>
+
+            <div class="card-visual">
+              <div class="card-chip">💳</div>
+              <div class="card-number">4242  ••••  ••••  4242</div>
+              <div class="card-bottom">
+                <div>
+                  <div class="card-holder-label">Card Holder</div>
+                  <div class="card-holder-name">John Doe</div>
+                </div>
+                <div>
+                  <div class="card-exp-label">Expires</div>
+                  <div class="card-exp">12/27</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Name on Card</label>
+              <input type="text" placeholder="As it appears on your card" />
+            </div>
+            <div class="form-group">
+              <label>Card Number</label>
+              <input type="text" placeholder="4242 4242 4242 4242" maxlength="19" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Expiry Date</label>
+                <input type="text" placeholder="MM / YY" maxlength="7" />
+              </div>
+              <div class="form-group">
+                <label>CVV</label>
+                <input type="text" placeholder="•••" maxlength="4" />
+              </div>
+            </div>
+
+            <div class="payment-security">
+              <span>🔒</span>
+              <span>Your payment information is encrypted and never stored on our servers.</span>
+            </div>
+
+            <button class="btn btn-gold" style="width:100%;justify-content:center;padding:14px;margin-top:20px;" onclick="handlePayment()">
+              🔒 Pay $40.06 Securely
+            </button>
+          </div>
+        </div>
+
+        <!-- Summary -->
+        <div class="order-summary">
+          <h3>Order Total</h3>
+          <div class="summary-item"><div class="summary-item-img">📖</div><div class="summary-item-info"><h4>Atomic Habits</h4><p>Paperback</p></div><span class="summary-item-price">$14.99</span></div>
+          <div class="summary-item"><div class="summary-item-img">🔮</div><div class="summary-item-info"><h4>The Midnight Library</h4><p>Paperback</p></div><span class="summary-item-price">$12.99</span></div>
+          <div class="summary-item"><div class="summary-item-img">🌌</div><div class="summary-item-info"><h4>Dune</h4><p>Hardcover</p></div><span class="summary-item-price">$10.99</span></div>
+          <div class="summary-divider"></div>
+          <div class="summary-row"><span>Subtotal</span><span>$38.97</span></div>
+          <div class="summary-row"><span>Shipping</span><span>$4.99</span></div>
+          <div class="summary-row"><span>Discount</span><span style="color:#2e7d32;">-$3.90</span></div>
+          <div class="summary-divider"></div>
+          <div class="summary-row total"><span>Total</span><span>$40.06</span></div>
+          <div style="margin-top:20px;padding:14px;background:#e8f5e9;border-radius:10px;font-size:0.85rem;color:#2e7d32;">
+            🎉 You save <strong>$3.90</strong> with your promo code!
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-payments -->
+
+
+<!-- ══════════════════════════════════════
+     REVIEWS PAGE
+══════════════════════════════════════ -->
+<div class="page" id="page-reviews">
+  <div class="page-header">
+    <div class="container">
+      <span class="section-label">Community Voices</span>
+      <h1 class="section-title">Reader Reviews</h1>
+      <p class="section-sub">Honest opinions from our community of book lovers.</p>
+    </div>
+  </div>
+
+  <div class="reviews-body">
+    <div class="container">
+      <div class="reviews-stats">
+        <div class="rating-big">
+          <div class="num">4.9</div>
+          <div class="stars">★★★★★</div>
+          <div class="count">Based on 12,847 reviews</div>
+        </div>
+        <div class="rating-bars">
+          <div class="rating-bar-row"><span>5★</span><div class="bar-track"><div class="bar-fill" style="width:82%"></div></div><span>82%</span></div>
+          <div class="rating-bar-row"><span>4★</span><div class="bar-track"><div class="bar-fill" style="width:12%"></div></div><span>12%</span></div>
+          <div class="rating-bar-row"><span>3★</span><div class="bar-track"><div class="bar-fill" style="width:4%"></div></div><span>4%</span></div>
+          <div class="rating-bar-row"><span>2★</span><div class="bar-track"><div class="bar-fill" style="width:1%"></div></div><span>1%</span></div>
+          <div class="rating-bar-row"><span>1★</span><div class="bar-track"><div class="bar-fill" style="width:1%"></div></div><span>1%</span></div>
+        </div>
+      </div>
+
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-top">
+            <div class="reviewer"><div class="avatar">S</div><div><div class="reviewer-name">Sarah M.</div><div class="review-date">Dec 28, 2023</div></div></div>
+            <div class="review-stars">★★★★★</div>
+          </div>
+          <div class="review-book">📖 Atomic Habits</div>
+          <p class="review-text">ELBOOK delivered within 3 days and the book was perfectly packaged. The condition was brand new. Will definitely order again!</p>
+        </div>
+        <div class="review-card">
+          <div class="review-top">
+            <div class="reviewer"><div class="avatar" style="background:#2d5a8e;">K</div><div><div class="reviewer-name">Kevin O.</div><div class="review-date">Jan 5, 2024</div></div></div>
+            <div class="review-stars">★★★★★</div>
+          </div>
+          <div class="review-book">🌌 Dune</div>
+          <p class="review-text">Amazing platform! The catalogue is huge and prices are very competitive. The tracking feature kept me updated every step of the way.</p>
+        </div>
+        <div class="review-card">
+          <div class="review-top">
+            <div class="reviewer"><div class="avatar" style="background:#4a1942;">A</div><div><div class="reviewer-name">Amina T.</div><div class="review-date">Jan 10, 2024</div></div></div>
+            <div class="review-stars">★★★★☆</div>
+          </div>
+          <div class="review-book">🔮 The Midnight Library</div>
+          <p class="review-text">Great selection and fast shipping. The M-Pesa payment option is super convenient. Only suggestion — add more local Kenyan authors!</p>
+        </div>
+        <div class="review-card">
+          <div class="review-top">
+            <div class="reviewer"><div class="avatar" style="background:#1b5e20;">D</div><div><div class="reviewer-name">David K.</div><div class="review-date">Jan 14, 2024</div></div></div>
+            <div class="review-stars">★★★★★</div>
+          </div>
+          <div class="review-book">🧠 Thinking Fast & Slow</div>
+          <p class="review-text">I've ordered 6 times now and have never been disappointed. Customer service is excellent and returns are hassle-free. ELBOOK is my go-to!</p>
+        </div>
+      </div>
+
+      <!-- Write a Review -->
+      <div class="write-review">
+        <h3>✍️ Write a Review</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" placeholder="Jane Doe" />
+          </div>
+          <div class="form-group">
+            <label>Book Title</label>
+            <input type="text" placeholder="Which book are you reviewing?" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Your Rating</label>
+          <div class="star-pick">
+            <span onclick="this.parentElement.setAttribute('data-r','1')">⭐</span>
+            <span onclick="this.parentElement.setAttribute('data-r','2')">⭐</span>
+            <span onclick="this.parentElement.setAttribute('data-r','3')">⭐</span>
+            <span onclick="this.parentElement.setAttribute('data-r','4')">⭐</span>
+            <span onclick="this.parentElement.setAttribute('data-r','5')">⭐</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Your Review</label>
+          <textarea placeholder="Tell us about your experience with this book and our service…" style="min-height:120px;"></textarea>
+        </div>
+        <button class="btn btn-gold" onclick="showToast('Thank you! Your review has been submitted.')">Submit Review</button>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-reviews -->
+
+
+<!-- ══════════════════════════════════════
+     CONTACTS PAGE
+══════════════════════════════════════ -->
+<div class="page" id="page-contacts">
+  <div class="page-header">
+    <div class="container">
+      <span class="section-label">Get in Touch</span>
+      <h1 class="section-title">Contact Us</h1>
+      <p class="section-sub">We're here to help. Reach out any time and we'll respond within 24 hours.</p>
+    </div>
+  </div>
+
+  <div class="contacts-body">
+    <div class="container">
+      <div class="contacts-grid">
+        <div class="contact-info">
+          <h3>We'd Love to Hear from You</h3>
+          <p>Whether you have a question about an order, a book recommendation request, or a partnership inquiry — our team is ready to help.</p>
+
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <h4>Our Office</h4>
+              <p>ELBOOK Ltd, 4th Floor, Books Tower<br>Kimathi Street, Nairobi, Kenya</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              <h4>Phone</h4>
+              <p>+254 700 123 456<br>Mon – Fri, 8:00 AM – 6:00 PM EAT</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📧</div>
+            <div>
+              <h4>Email</h4>
+              <p>support@elbook.co.ke<br>orders@elbook.co.ke</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">💬</div>
+            <div>
+              <h4>Live Chat</h4>
+              <p>Available on our website daily<br>7:00 AM – 9:00 PM EAT</p>
+            </div>
+          </div>
+
+          <div style="margin-top:32px;">
+            <p style="font-size:0.85rem;color:#9e9e9e;margin-bottom:12px;">Follow us on social media</p>
+            <div style="display:flex;gap:10px;">
+              <a class="social-icon" style="background:#1da1f2;">🐦</a>
+              <a class="social-icon" style="background:#4267B2;">📘</a>
+              <a class="social-icon" style="background:#E1306C;">📸</a>
+              <a class="social-icon" style="background:#25D366;">💬</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-card">
+          <h3>Send us a Message</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" placeholder="John" />
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" placeholder="Doe" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="john@example.com" />
+          </div>
+          <div class="form-group">
+            <label>Subject</label>
+            <select>
+              <option>Order Enquiry</option>
+              <option>Returns & Refunds</option>
+              <option>Book Recommendation</option>
+              <option>Partnership</option>
+              <option>Technical Support</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea placeholder="How can we help you today?" style="min-height:140px;"></textarea>
+          </div>
+          <button class="btn btn-gold" style="width:100%;justify-content:center;" onclick="showToast('Message sent! We\'ll reply within 24 hours. 📧')">Send Message</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-contacts -->
+
+
+<!-- ══════════════════════════════════════
+     LOGIN / SIGNUP PAGE
+══════════════════════════════════════ -->
+<div class="page" id="page-login">
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <a class="logo" onclick="showPage('home')" style="cursor:pointer;">
+          <div class="logo-icon">📚</div>
+          EL<span>BOOK</span>
+        </a>
+      </div>
+
+      <div class="auth-tabs" style="margin-top:24px;">
+        <div class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Sign In</div>
+        <div class="auth-tab" id="tab-signup" onclick="switchAuthTab('signup')">Create Account</div>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div class="auth-form active" id="form-login">
+        <div class="auth-headline">
+          <h2>Welcome Back</h2>
+          <p>Sign in to continue your reading journey</p>
+        </div>
+
+        <div class="social-btns">
+          <button class="social-btn">🇬 Google</button>
+          <button class="social-btn">📘 Facebook</button>
+        </div>
+
+        <div class="auth-divider"><span>or sign in with email</span></div>
+
+        <div class="form-group">
+          <label>Email Address</label>
+          <div class="input-icon-wrap">
+            <span class="input-icon">✉️</span>
+            <input type="email" placeholder="john@example.com" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-icon-wrap">
+            <span class="input-icon">🔒</span>
+            <input type="password" placeholder="Enter your password" />
+          </div>
+        </div>
+        <div class="forgot-link"><a>Forgot password?</a></div>
+
+        <button class="btn btn-gold" style="width:100%;justify-content:center;padding:14px;" onclick="showToast('Welcome back! Signing you in… 📚')">Sign In</button>
+
+        <div class="auth-footer-text">
+          Don't have an account? <a onclick="switchAuthTab('signup')">Create one free</a>
+        </div>
+      </div>
+
+      <!-- SIGNUP FORM -->
+      <div class="auth-form" id="form-signup">
+        <div class="auth-headline">
+          <h2>Join ELBOOK</h2>
+          <p>Create your free account in seconds</p>
+        </div>
+
+        <div class="social-btns">
+          <button class="social-btn">🇬 Google</button>
+          <button class="social-btn">📘 Facebook</button>
+        </div>
+
+        <div class="auth-divider"><span>or sign up with email</span></div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <div class="input-icon-wrap">
+              <span class="input-icon">👤</span>
+              <input type="text" placeholder="John" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <div class="input-icon-wrap">
+              <span class="input-icon">👤</span>
+              <input type="text" placeholder="Doe" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Email Address</label>
+          <div class="input-icon-wrap">
+            <span class="input-icon">✉️</span>
+            <input type="email" placeholder="john@example.com" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Phone Number</label>
+          <div class="input-icon-wrap">
+            <span class="input-icon">📱</span>
+            <input type="tel" placeholder="+254 700 000 000" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-icon-wrap">
+            <span class="input-icon">🔒</span>
+            <input type="password" placeholder="At least 8 characters" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Confirm Password</label>
+          <div class="input-icon-wrap">
+            <span class="input-icon">🔒</span>
+            <input type="password" placeholder="Repeat your password" />
+          </div>
+        </div>
+
+        <div class="checkbox-row">
+          <input type="checkbox" id="terms" />
+          <label for="terms">I agree to ELBOOK's <a>Terms of Service</a> and <a>Privacy Policy</a>. I may receive book deals and updates by email.</label>
+        </div>
+
+        <button class="btn btn-gold" style="width:100%;justify-content:center;padding:14px;" onclick="showToast('Account created! Welcome to ELBOOK 🎉')">Create My Account</button>
+
+        <div class="auth-footer-text">
+          Already have an account? <a onclick="switchAuthTab('login')">Sign in here</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-login -->
+
+
+<!-- ══════════════════════════════════════
+     FOOTER
+══════════════════════════════════════ -->
+<footer id="main-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" onclick="showPage('home')">
+          <div class="logo-icon">📚</div>
+          EL<span>BOOK</span>
+        </a>
+        <p>Your premier destination for books of every kind. Delivering stories, knowledge, and imagination to readers across Africa and beyond.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a onclick="showPage('catalogue')">Browse Catalogue</a></li>
+          <li><a>New Arrivals</a></li>
+          <li><a>Bestsellers</a></li>
+          <li><a>eBooks</a></li>
+          <li><a>Audiobooks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a onclick="showPage('tracking')">Track My Order</a></li>
+          <li><a>Returns & Refunds</a></li>
+          <li><a onclick="showPage('contacts')">Contact Us</a></li>
+          <li><a>FAQ</a></li>
+          <li><a>Shipping Info</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Newsletter</h4>
+        <p style="font-size:0.85rem;color:rgba(255,255,255,.4);margin-bottom:12px;">Get weekly deals and new arrivals straight to your inbox.</p>
+        <input class="footer-newsletter" type="email" placeholder="elosyrwanda@gmail.com" style="display:block;" />
+        <button class="btn btn-gold" style="width:100%;justify-content:center;" onclick="showToast('Subscribed! Watch your inbox for great deals. 📬')">Subscribe</button>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 ELBOOK Ltd. All rights reserved. · Nairobi, Kenya</p>
+      <div class="footer-socials">
+        <a class="social-icon">🐦</a>
+        <a class="social-icon">📘</a>
+        <a class="social-icon">📸</a>
+        <a class="social-icon">💬</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast Notification -->
+<div class="toast" id="toast">
+  <span class="toast-icon">✅</span>
+  <span id="toast-msg">Done!</span>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════ -->
+<script>
+  const pages = ['home','catalogue','ordering','tracking','payments','reviews','contacts','login'];
+
+  function showPage(name) {
+    pages.forEach(p => {
+      const el = document.getElementById('page-' + p);
+      const nav = document.getElementById('nav-' + p);
+      if (el) el.classList.toggle('active', p === name);
+      if (nav) nav.classList.toggle('active', p === name);
+    });
+    const footer = document.getElementById('main-footer');
+    if (footer) footer.style.display = name === 'login' ? 'none' : 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function switchAuthTab(tab) {
+    document.getElementById('tab-login').classList.toggle('active', tab === 'login');
+    document.getElementById('tab-signup').classList.toggle('active', tab === 'signup');
+    document.getElementById('form-login').classList.toggle('active', tab === 'login');
+    document.getElementById('form-signup').classList.toggle('active', tab === 'signup');
+  }
+
+  function showTrackResult() {
+    const el = document.getElementById('track-result');
+    el.style.display = 'block';
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function selectPayment(el) {
+    document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  let cartCount = 3;
+  function addToCart() {
+    cartCount++;
+    document.querySelector('.cart-count').textContent = cartCount;
+    showToast('Book added to cart! 🛒');
+  }
+
+  function handlePayment() {
+    showToast('Payment successful! Order confirmed. 🎉');
+    setTimeout(() => showPage('tracking'), 1800);
+  }
+
+  let toastTimer;
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    document.getElementById('toast-msg').textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+  }
+</script>
+
+</body>
+</html>

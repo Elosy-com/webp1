@@ -20,6 +20,7 @@ app.use('/api/payments/webhook', require('./routes/payments').webhookRouter || (
 
 // ── Body Parsers ────────────────────────────────────────────────
 app.use(express.json());
+app.use(express.static('public'));
 app.use(express.urlencoded({ extended: true }));
 
 // ── Database connection ─────────────────────────────────────────
